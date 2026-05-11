@@ -1,0 +1,20 @@
+spring:
+  ai:
+    openai:
+      api-key: dummy
+
+liudashi:
+  mock-llm: true
+  rag:
+    enabled: false
+  weather:
+    enabled: false
+  long-term:
+    storage: memory
+    expose-read-endpoint: false
+  conversation:
+    max-pairs: 5
+  llm:
+    api-key: dummy
+    base-url: https://example.invalid/v1
+    model-name: dummy

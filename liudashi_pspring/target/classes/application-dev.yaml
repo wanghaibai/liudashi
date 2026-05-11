@@ -1,0 +1,5 @@
+# 本地开发：与 liudashi_agent 类似，可覆盖 mock / Redis / 密钥
+liudashi:
+  mock-llm: false
+  long-term:
+    storage: memory

@@ -1,0 +1,4 @@
+# 单测固定使用 test 配置，避免加载 dev 里的飞书长连接
+spring:
+  profiles:
+    active: test

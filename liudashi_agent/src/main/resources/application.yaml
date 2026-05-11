@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: liudashi_agent
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  # 仅当 liudashi.long-term.storage=redis 时由代码手动创建连接（已排除 Redis 自动配置）
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # 不要写默认密码。无密码 Redis：此处不写 password，也不要设 SPRING_DATA_REDIS_PASSWORD。
+      # 有密码：环境变量 SPRING_DATA_REDIS_PASSWORD，或在本机 application-local.yaml 写 spring.data.redis.password
+      database: ${REDIS_DB:0}
+
+server:
+  port: 8081
+
+# 前端跨域：逗号分隔的 Origin 模式，部署生产时请改为实际前端域名
+liudashi:
+  cors:
+    allowed-patterns: ${LIUDASHI_CORS_PATTERNS:http://localhost:*,http://127.0.0.1:*}
+  conversation:
+    # 兼容旧名：仅设 max-pairs 时等同「短期原文」最大轮数
+    max-pairs: 15
+    # 短期：最近这么多轮保留原文进模型
+    short-term-pairs: 8
+    # 中期：更早轮次折叠成文本摘要的最大字符数
+    medium-digest-max-chars: 2400
+    # 长期：每个 userId 最多保留的事实条数（内存或 Redis 均生效）
+    long-term-max-facts: 32
+  weather:
+    # 为 false 时不请求外网天气接口（仅不注入天气摘录）
+    enabled: true
+  rag:
+    # 本地内存向量 + AllMiniLmL6V2；首次启动需联网下载 ONNX。测试 profile 请设为 false。
+    enabled: true
+    max-results: 4
+    min-score: 0.42
+  # 仅当 long-term.storage=redis 时注册 RedisMemoryUserListTool（列出 liudashi:ltm:* 的 memoryKey）
+  tool:
+    redis-memory-users:
+      enabled: true
+  long-term:
+    # memory=进程内；redis=写入 spring.data.redis 指向的实例（需本机或远端 Redis）
+    storage: memory
+    redis-ttl-days: 30
+    # 仅联调：true 时开放 GET /api/long-term/facts?memoryKey=… 查看已存事实（勿在生产开启）
+    expose-read-endpoint: false
+  llm:
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    model-name: ${LLM_MODEL_NAME:qwen-max}

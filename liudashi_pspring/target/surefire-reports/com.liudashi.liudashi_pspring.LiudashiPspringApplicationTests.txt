@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.liudashi.liudashi_pspring.LiudashiPspringApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.710 s -- in com.liudashi.liudashi_pspring.LiudashiPspringApplicationTests

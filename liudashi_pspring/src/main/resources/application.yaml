@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: liudashi_pspring
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+  # Spring AI OpenAI 全家桶自动配置需要非空 api-key；真实对话仍走 liudashi.llm + AiModelConfiguration
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY:dummy-local-only}
+      base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+
+server:
+  port: 8082
+
+# 与 liudashi_agent 区分端口，可同时本地运行两套后端（Vue 代理需指向其一）
+
+liudashi:
+  cors:
+    allowed-patterns: ${LIUDASHI_CORS_PATTERNS:http://localhost:*,http://127.0.0.1:*}
+  conversation:
+    max-pairs: 15
+    short-term-pairs: 8
+    medium-digest-max-chars: 2400
+    long-term-max-facts: 32
+  weather:
+    enabled: true
+  rag:
+    enabled: true
+    max-results: 4
+    min-score: 0.42
+  tool:
+    redis-memory-users:
+      enabled: true
+  long-term:
+    storage: memory
+    redis-ttl-days: 30
+    expose-read-endpoint: false
+  llm:
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    model-name: ${LLM_MODEL_NAME:qwen-max}

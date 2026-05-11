@@ -1,0 +1,15 @@
+liudashi:
+  rag:
+    enabled: false
+  weather:
+    enabled: false
+  mock-llm: true
+  long-term:
+    storage: memory
+    expose-read-endpoint: false
+  conversation:
+    max-pairs: 5
+  llm:
+    api-key: dummy
+    base-url: https://example.invalid/v1
+    model-name: dummy

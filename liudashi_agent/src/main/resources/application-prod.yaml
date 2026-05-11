@@ -1,0 +1,3 @@
+# 生产：务必通过环境变量注入 LLM_API_KEY，并设置 LIUDASHI_CORS_PATTERNS 为前端站点
+liudashi:
+  mock-llm: false
